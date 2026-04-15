@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestión de Estudiantes</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>📊 Gestión de Estudiantes</h1>
+        <p>Registro y cálculo de notas académicas</p>
+    </header>
+
+    <div class="card form-card">
+        <h2>Registrar Estudiante</h2>
+
+        <form action="/guardar" method="post" th:object="${estudiante}">
+            
+            <div class="input-group">
+                <label>Nombre</label>
+                <input type="text" th:field="*{nombre}" required>
+            </div>
+
+            <div class="grid">
+                <div class="input-group">
+                    <label>Parcial (20%)</label>
+                    <input type="number" step="0.1" max="5" min="0" th:field="*{parcial}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Final (20%)</label>
+                    <input type="number" step="0.1" max="5" min="0" th:field="*{finalExamen}" required>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="input-group">
+                    <label>Taller 1</label>
+                    <input type="number" step="0.1" max="5" min="0" th:field="*{taller1}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Taller 2</label>
+                    <input type="number" step="0.1" max="5" min="0" th:field="*{taller2}" required>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="input-group">
+                    <label>Taller 3</label>
+                    <input type="number" step="0.1" max="5" min="0" th:field="*{taller3}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Taller 4</label>
+                    <input type="number" step="0.1" max="5" min="0" th:field="*{taller4}" required>
+                </div>
+            </div>
+
+            <button type="submit">Guardar Estudiante</button>
+        </form>
+    </div>
+
+    <div class="card table-card">
+        <h2>Lista de Estudiantes</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Parcial</th>
+                    <th>Final</th>
+                    <th>T1</th>
+                    <th>T2</th>
+                    <th>T3</th>
+                    <th>T4</th>
+                    <th>Definitiva</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="est : ${lista}">
+                    <td th:text="${est.nombre}"></td>
+                    <td th:text="${est.parcial}"></td>
+                    <td th:text="${est.finalExamen}"></td>
+                    <td th:text="${est.taller1}"></td>
+                    <td th:text="${est.taller2}"></td>
+                    <td th:text="${est.taller3}"></td>
+                    <td th:text="${est.taller4}"></td>
+                    <td th:text="${est.definitiva}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
